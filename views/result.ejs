@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will It Rain? - <%= city %>
+    </title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle Theme">🌙</button>
+
+    <% if (tomorrow && tomorrow.isRaining) { %>
+        <div class="css-rain"></div>
+        <div class="css-rain" style="left: 30%; animation-duration: 1.2s; animation-delay: 0.2s;"></div>
+        <div class="css-rain" style="left: 70%; animation-duration: 0.8s; animation-delay: 0.5s;"></div>
+        <% } else { %>
+            <div class="sun-rotate"></div>
+            <% } %>
+
+                <div class="container">
+                    <div class="results-grid">
+                        <div class="card animate delay-1">
+                            <span class="caps-label">
+                                <%= tomorrow.date %> — <%= city %>
+                            </span>
+                            <div class="emoji-huge"><%- tomorrow.isRaining ? '🌧️' : '☀️' %></div>
+                            <h1 class="giant-heading">
+                                <%= tomorrow.isRaining ? "BRING AN UMBRELLA" : "YOU'RE GOOD" %>
+                            </h1>
+                            <img class="weather-icon"
+                                src="https://openweathermap.org/img/wn/<%= tomorrow.iconCode %>@2x.png"
+                                alt="Weather icon">
+                            <span class="caps-label" style="text-align: center;">
+                                <%= tomorrow.description %>
+                            </span>
+                        </div>
+
+                        <div class="card animate delay-2"
+                            style="display: flex; flex-direction: column; justify-content: center;">
+                            <div class="stat-box">
+                                <span class="caps-label">RAIN PROBABILITY</span>
+                                <span class="caps-label">
+                                    <%= tomorrow.pop %>%
+                                </span>
+                            </div>
+                            <div class="progress-container" style="margin-bottom: 1rem;">
+                                <div class="progress-bar" style="width: <%= tomorrow.pop %>%"></div>
+                            </div>
+
+                            <div class="stat-box">
+                                <span class="caps-label">TEMP HIGH / LOW</span>
+                                <span class="temp">
+                                    <%= tomorrow.tempMax %>° / <%= tomorrow.tempMin %>°
+                                </span>
+                            </div>
+
+                            <div class="stat-box">
+                                <span class="caps-label">HUMIDITY</span>
+                                <span class="temp">
+                                    <%= tomorrow.humidity %>%
+                                </span>
+                            </div>
+
+                            <div class="stat-box">
+                                <span class="caps-label">WIND SPEED</span>
+                                <span class="temp">
+                                    <%= tomorrow.windSpeed %> m/s
+                                </span>
+                            </div>
+
+                            <div class="stat-box">
+                                <span class="caps-label">AIR QUALITY (AQI)</span>
+                                <span class="temp" style="font-size: 1.5rem;">
+                                    <%= aqi %>
+                                </span>
+                            </div>
+                        </div>
+                    </div> <!-- End results-grid -->
+
+                    <div class="matrix-addon animate delay-3">
+                        <span class="caps-label"
+                            style="text-align: center; margin-bottom: 1rem; color: var(--text);">5-DAY FORECAST
+                            MATRIX</span>
+                        <div class="matrix-grid">
+                            <% forecasts.forEach(day=> { %>
+                                <div class="matrix-item">
+                                    <span class="matrix-day">
+                                        <%= day.shortDate %>
+                                    </span>
+                                    <img class="matrix-icon"
+                                        src="https://openweathermap.org/img/wn/<%= day.iconCode %>@2x.png" alt="icon">
+
+                                    <!-- Hover Card -->
+                                    <div class="hover-card">
+                                        <div class="hover-title">
+                                            <%= day.date %>
+                                        </div>
+                                        <div class="hover-desc">
+                                            <%= day.description %>
+                                        </div>
+                                        <div class="hover-stat">
+                                            <span>RAIN:</span><span>
+                                                <%= day.pop %>%
+                                            </span>
+                                        </div>
+                                        <div class="hover-stat">
+                                            <span>TEMP:</span><span>
+                                                <%= day.tempMax %>°/<%= day.tempMin %>°
+                                            </span>
+                                        </div>
+                                        <div class="hover-stat">
+                                            <span>HUMD:</span><span>
+                                                <%= day.humidity %>%
+                                            </span>
+                                        </div>
+                                        <div class="hover-stat">
+                                            <span>WIND:</span><span>
+                                                <%= day.windSpeed %>m/s
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <% }) %>
+                        </div>
+                    </div>
+
+                    <div class="animate delay-4" style="margin-top: 2rem;">
+                        <a href="/" style="text-decoration: none;">
+                            <button class="secondary-btn">CHECK ANOTHER CITY</button>
+                        </a>
+                    </div>
+                </div>
+
+                <script src="/script.js"></script>
+</body>
+
+</html>

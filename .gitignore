@@ -1,0 +1,7 @@
+node_modules/
+.env
+.DS_Store
+CHANGES.md 
+INDEX.md 
+HOSTING_GUIDE.md
+QUICK_REFERENCE.md

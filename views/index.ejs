@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will It Rain Tomorrow?</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle Theme">🌙</button>
+
+    <div class="container">
+        <div class="card animate delay-1 narrow-card">
+            <h1 class="giant-heading">WILL IT RAIN TOMORROW?</h1>
+
+            <% if (error) { %>
+                <div class="error-msg">
+                    <%= error %>
+                </div>
+                <% } %>
+
+                    <form action="/weather" method="POST" class="animate delay-2">
+                        <label for="city" class="caps-label" style="text-align: left; margin-bottom: 0.5rem;">ENTER
+                            CITY</label>
+                        <div class="input-group">
+                            <input type="text" id="city" name="city" placeholder="e.g. London, Tokyo" required>
+                            <button type="button" id="fetchLocationBtn" class="fetch-btn">📍 FETCH LOCATION</button>
+                        </div>
+                        <button type="submit">CHECK WEATHER</button>
+                    </form>
+        </div>
+    </div>
+
+    <script src="/script.js"></script>
+</body>
+
+</html>
